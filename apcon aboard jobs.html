@@ -1,0 +1,2985 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>APCON Jobs Abroad</title>
+
+    <style>
+        /* =========================
+           GENERAL
+        ========================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f4f6f8;
+            color: #222;
+        }
+
+        /* =========================
+           HEADER
+        ========================== */
+
+        header {
+            background: #061b33;
+            color: white;
+            padding: 15px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #f4b400;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #f4b400;
+        }
+
+        .admin-nav-btn {
+            background: #f4b400;
+            color: #061b33;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+
+        .admin-nav-btn:hover {
+            background: white;
+            color: #061b33;
+        }
+
+        /* =========================
+           HERO
+        ========================== */
+
+        .hero {
+            min-height: 620px;
+
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.65),
+                    rgba(6, 27, 51, 0.85)),
+                url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1600&q=80");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+            color: white;
+
+            padding: 30px;
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+        .hero h1 {
+            font-size: 58px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #f4b400;
+        }
+
+        .hero p {
+            font-size: 20px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        /* =========================
+           BUTTONS
+        ========================== */
+
+        .btn {
+            display: inline-block;
+
+            padding: 14px 25px;
+
+            background: #f4b400;
+
+            color: #061b33;
+
+            text-decoration: none;
+
+            border: none;
+
+            border-radius: 5px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-success {
+            background: #198754;
+            color: white;
+        }
+
+        .btn-warning {
+            background: #f4b400;
+            color: #222;
+        }
+
+        /* =========================
+           SECTIONS
+        ========================== */
+
+        section {
+            padding: 70px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            color: #061b33;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 17px;
+        }
+
+        /* =========================
+           ABOUT
+        ========================== */
+
+        .about-container {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 45px;
+
+            align-items: center;
+        }
+
+        .about-container img {
+            width: 100%;
+            border-radius: 10px;
+            min-height: 350px;
+            object-fit: cover;
+        }
+
+        .about-text h2 {
+            font-size: 35px;
+            color: #061b33;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            line-height: 1.8;
+            margin-bottom: 18px;
+            color: #555;
+        }
+
+        /* =========================
+           COUNTRIES
+        ========================== */
+
+        .countries {
+            background: #061b33;
+        }
+
+        .countries .section-title h2 {
+            color: #f4b400;
+        }
+
+        .countries .section-title p {
+            color: white;
+        }
+
+        .country-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(180px, 1fr));
+
+            gap: 20px;
+        }
+
+        .country-card {
+            background: white;
+
+            padding: 30px 20px;
+
+            border-radius: 10px;
+
+            text-align: center;
+
+            color: #061b33;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .country-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .flag {
+            font-size: 45px;
+            margin-bottom: 12px;
+        }
+
+        /* =========================
+           JOBS
+        ========================== */
+
+        .jobs-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(270px, 1fr));
+
+            gap: 25px;
+        }
+
+        .job-card {
+            background: white;
+
+            padding: 28px;
+
+            border-radius: 10px;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.08);
+
+            border-top:
+                5px solid #f4b400;
+        }
+
+        .job-card h3 {
+            color: #061b33;
+            margin-bottom: 15px;
+            font-size: 23px;
+        }
+
+        .job-card p {
+            color: #666;
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+
+        .job-card .btn {
+            margin-top: 15px;
+        }
+
+        /* =========================
+           REQUIREMENTS
+        ========================== */
+
+        .requirements {
+            background: white;
+        }
+
+        .requirements-box {
+            max-width: 850px;
+
+            margin: auto;
+
+            background: #061b33;
+
+            padding: 40px;
+
+            border-radius: 12px;
+
+            color: white;
+        }
+
+        .requirements-box li {
+            list-style: none;
+            margin: 15px 0;
+            font-size: 17px;
+        }
+
+        .requirements-box li::before {
+            content: "✓ ";
+            color: #f4b400;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        /* =========================
+           APPLICATION
+        ========================== */
+
+        .application {
+            background: #eef1f5;
+        }
+
+        form {
+            max-width: 800px;
+
+            margin: auto;
+
+            background: white;
+
+            padding: 40px;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 5px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #061b33;
+        }
+
+        input,
+        select,
+        textarea {
+
+            width: 100%;
+
+            padding: 14px;
+
+            border:
+                1px solid #ccc;
+
+            border-radius: 6px;
+
+            font-size: 16px;
+
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+
+            outline: none;
+
+            border-color: #f4b400;
+
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .file-note {
+            color: #777;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        /* =========================
+           LOCATION
+        ========================== */
+
+        .location {
+            background: #061b33;
+            color: white;
+            text-align: center;
+        }
+
+        .location h2 {
+            color: #f4b400;
+            margin-bottom: 20px;
+            font-size: 35px;
+        }
+
+        .location p {
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .map-link {
+            margin-top: 25px;
+        }
+
+        /* =========================
+           CONTACT
+        ========================== */
+
+        .contact {
+            text-align: center;
+            background: white;
+        }
+
+        .contact-box {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .contact p {
+            margin: 15px;
+            font-size: 17px;
+            color: #555;
+        }
+
+        /* =========================
+           WHATSAPP
+        ========================== */
+
+        .whatsapp {
+
+            position: fixed;
+
+            bottom: 25px;
+
+            right: 25px;
+
+            width: 65px;
+
+            height: 65px;
+
+            border-radius: 50%;
+
+            background: #25D366;
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-decoration: none;
+
+            font-size: 30px;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.3);
+
+            z-index: 999;
+
+        }
+
+        /* =========================
+           LOGIN
+        ========================== */
+
+        .modal {
+
+            display: none;
+
+            position: fixed;
+
+            z-index: 3000;
+
+            left: 0;
+
+            top: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            background:
+                rgba(0, 0, 0, 0.75);
+
+            overflow-y: auto;
+
+            padding: 40px 15px;
+
+        }
+
+        .modal-content {
+
+            background: white;
+
+            max-width: 500px;
+
+            margin: auto;
+
+            padding: 35px;
+
+            border-radius: 12px;
+
+            position: relative;
+
+        }
+
+        .close {
+
+            position: absolute;
+
+            right: 20px;
+
+            top: 15px;
+
+            font-size: 30px;
+
+            cursor: pointer;
+
+            color: #555;
+
+        }
+
+        .login-title {
+            text-align: center;
+            color: #061b33;
+            margin-bottom: 25px;
+        }
+
+        /* =========================
+           ADMIN DASHBOARD
+        ========================== */
+
+        #adminDashboard {
+            display: none;
+            background: #eef1f5;
+            min-height: 100vh;
+            padding: 40px 6%;
+        }
+
+        .dashboard-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            flex-wrap: wrap;
+
+            gap: 15px;
+
+            margin-bottom: 30px;
+
+        }
+
+        .dashboard-header h1 {
+            color: #061b33;
+        }
+
+        .stats-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(200px, 1fr));
+
+            gap: 20px;
+
+            margin-bottom: 35px;
+
+        }
+
+        .stat-card {
+
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 10px;
+
+            box-shadow:
+                0 4px 15px rgba(0, 0, 0, 0.08);
+
+        }
+
+        .stat-card h3 {
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .stat-card h2 {
+            color: #061b33;
+            font-size: 35px;
+        }
+
+        .dashboard-section {
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 12px;
+
+            margin-bottom: 30px;
+
+            box-shadow:
+                0 4px 15px rgba(0, 0, 0, 0.06);
+
+        }
+
+        .dashboard-section h2 {
+            color: #061b33;
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            margin-bottom: 20px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            min-width: 900px;
+
+        }
+
+        th {
+
+            background: #061b33;
+
+            color: white;
+
+            padding: 14px;
+
+            text-align: left;
+
+        }
+
+        td {
+
+            padding: 14px;
+
+            border-bottom:
+                1px solid #ddd;
+
+        }
+
+        .status {
+
+            padding: 7px 10px;
+
+            border-radius: 20px;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            display: inline-block;
+
+        }
+
+        .pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .approved {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .rejected {
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .small-btn {
+
+            border: none;
+
+            padding: 8px 10px;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+
+            font-size: 12px;
+
+        }
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+
+            background: #03101d;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 25px;
+
+        }
+
+        /* =========================
+           MOBILE
+        ========================== */
+
+        @media(max-width: 768px) {
+
+            header {
+
+                flex-direction: column;
+
+                padding: 15px 5%;
+
+            }
+
+            nav {
+
+                justify-content: center;
+
+            }
+
+            nav a {
+
+                margin: 7px;
+
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+            section {
+                padding: 55px 5%;
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            form {
+                padding: 25px;
+            }
+
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+     HEADER
+========================= -->
+
+    <header id="mainHeader">
+
+        <div class="logo">
+
+            APCON <span>JOBS ABROAD</span>
+
+        </div>
+
+        <nav>
+
+            <a href="#home">Home</a>
+
+            <a href="#about">About</a>
+
+            <a href="#countries">Countries</a>
+
+            <a href="#jobs">Jobs</a>
+
+            <a href="#apply">Apply</a>
+
+            <a href="#contact">Contact</a>
+
+            <a href="javascript:void(0)" class="admin-nav-btn" onclick="openLogin()">
+
+                Admin
+
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =========================
+     HERO
+========================= -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <h1>
+
+                Your Career
+                <span>Beyond Borders</span>
+
+            </h1>
+
+            <p>
+
+                APCON Jobs Abroad helps job seekers explore
+                international employment opportunities and
+                apply for available jobs abroad.
+
+            </p>
+
+            <a href="#apply" class="btn">
+
+                APPLY NOW
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+     ABOUT
+========================= -->
+
+    <section id="about">
+
+        <div class="about-container">
+
+            <img src="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=1000&q=80"
+                alt="Jobs Abroad">
+
+            <div class="about-text">
+
+                <h2>About APCON Jobs Abroad</h2>
+
+                <p>
+
+                    APCON Jobs Abroad provides information and
+                    recruitment support for people looking for
+                    employment opportunities outside Uganda.
+
+                </p>
+
+                <p>
+
+                    Applicants can explore available job categories,
+                    submit their information and provide the
+                    required documents for review.
+
+                </p>
+
+                <p>
+
+                    Our goal is to connect qualified applicants
+                    with suitable international job opportunities.
+
+                </p>
+
+                <a href="#jobs" class="btn">
+
+                    VIEW JOBS
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+     COUNTRIES
+========================= -->
+
+    <section class="countries" id="countries">
+
+        <div class="section-title">
+
+            <h2>Countries With Opportunities</h2>
+
+            <p>
+
+                Explore possible employment opportunities
+                in different countries.
+
+            </p>
+
+        </div>
+
+
+        <div class="country-grid">
+
+            <div class="country-card">
+
+                <div class="flag">🇦🇪</div>
+
+                United Arab Emirates
+
+            </div>
+
+
+            <div class="country-card">
+
+                <div class="flag">🇸🇦</div>
+
+                Saudi Arabia
+
+            </div>
+
+
+            <div class="country-card">
+
+                <div class="flag">🇶🇦</div>
+
+                Qatar
+
+            </div>
+
+
+            <div class="country-card">
+
+                <div class="flag">🇴🇲</div>
+
+                Oman
+
+            </div>
+
+
+            <div class="country-card">
+
+                <div class="flag">🇰🇼</div>
+
+                Kuwait
+
+            </div>
+
+
+            <div class="country-card">
+
+                <div class="flag">🌍</div>
+
+                Other Opportunities
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+     JOBS
+========================= -->
+
+    <section id="jobs">
+
+        <div class="section-title">
+
+            <h2>Available Job Categories</h2>
+
+            <p>
+
+                Select a job that matches your skills
+                and qualifications.
+
+            </p>
+
+        </div>
+
+
+        <div class="jobs-grid" id="jobsContainer">
+
+
+            <div class="job-card">
+
+                <h3>Security Guard</h3>
+
+                <p>
+                    <strong>Category:</strong>
+                    Security Services
+                </p>
+
+                <p>
+
+                    Opportunities for trained and
+                    experienced security personnel.
+
+                </p>
+
+                <button class="btn" onclick="selectJob('Security Guard')">
+
+                    Apply Now
+
+                </button>
+
+            </div>
+
+
+            <div class="job-card">
+
+                <h3>Driver</h3>
+
+                <p>
+                    <strong>Requirement:</strong>
+                    Valid Driving Permit
+                </p>
+
+                <p>
+
+                    Opportunities for qualified and
+                    experienced drivers.
+
+                </p>
+
+                <button class="btn" onclick="selectJob('Driver')">
+
+                    Apply Now
+
+                </button>
+
+            </div>
+
+
+            <div class="job-card">
+
+                <h3>Hotel Worker</h3>
+
+                <p>
+
+                    Positions may include waiters,
+                    cleaners and kitchen staff.
+
+                </p>
+
+                <button class="btn" onclick="selectJob('Hotel Worker')">
+
+                    Apply Now
+
+                </button>
+
+            </div>
+
+
+            <div class="job-card">
+
+                <h3>Construction Worker</h3>
+
+                <p>
+
+                    Skilled and general construction
+                    workers.
+
+                </p>
+
+                <button class="btn" onclick="selectJob('Construction Worker')">
+
+                    Apply Now
+
+                </button>
+
+            </div>
+
+
+            <div class="job-card">
+
+                <h3>Domestic Worker</h3>
+
+                <p>
+
+                    Housekeeping, cleaning and
+                    care services.
+
+                </p>
+
+                <button class="btn" onclick="selectJob('Domestic Worker')">
+
+                    Apply Now
+
+                </button>
+
+            </div>
+
+
+            <div class="job-card">
+
+                <h3>Health Care Assistant</h3>
+
+                <p>
+
+                    Opportunities for caregivers and
+                    health care assistants.
+
+                </p>
+
+                <button class="btn" onclick="selectJob('Health Care Assistant')">
+
+                    Apply Now
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+     REQUIREMENTS
+========================= -->
+
+    <section class="requirements">
+
+        <div class="section-title">
+
+            <h2>Application Requirements</h2>
+
+            <p>
+
+                Requirements may depend on the specific job
+                and destination country.
+
+            </p>
+
+        </div>
+
+
+        <div class="requirements-box">
+
+            <ul>
+
+                <li>Valid Passport</li>
+
+                <li>National Identification</li>
+
+                <li>Updated Curriculum Vitae</li>
+
+                <li>Relevant Academic Certificates</li>
+
+                <li>Recent Passport Photograph</li>
+
+                <li>Relevant Work Experience where required</li>
+
+                <li>Police Clearance where required</li>
+
+                <li>Medical Examination where required</li>
+
+            </ul>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+     APPLICATION FORM
+========================= -->
+
+    <section class="application" id="apply">
+
+        <div class="section-title">
+
+            <h2>Apply for a Job Abroad</h2>
+
+            <p>
+
+                Fill in your details and submit
+                your application.
+
+            </p>
+
+        </div>
+
+
+        <form id="jobForm">
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>Full Name</label>
+
+                    <input type="text" id="fullName" placeholder="Enter your full name" required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Phone Number</label>
+
+                    <input type="tel" id="phone" placeholder="+256..." required>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>Email Address</label>
+
+                    <input type="email" id="email" placeholder="example@email.com">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Age</label>
+
+                    <input type="number" id="age" placeholder="Your age" min="18" required>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>Country Interested In</label>
+
+                    <select id="country" required>
+
+                        <option value="">
+                            Select Country
+                        </option>
+
+                        <option>
+                            United Arab Emirates
+                        </option>
+
+                        <option>
+                            Saudi Arabia
+                        </option>
+
+                        <option>
+                            Qatar
+                        </option>
+
+                        <option>
+                            Oman
+                        </option>
+
+                        <option>
+                            Kuwait
+                        </option>
+
+                        <option>
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Job Applying For</label>
+
+                    <select id="job" required>
+
+                        <option value="">
+                            Select Job
+                        </option>
+
+                        <option>
+                            Security Guard
+                        </option>
+
+                        <option>
+                            Driver
+                        </option>
+
+                        <option>
+                            Hotel Worker
+                        </option>
+
+                        <option>
+                            Construction Worker
+                        </option>
+
+                        <option>
+                            Domestic Worker
+                        </option>
+
+                        <option>
+                            Health Care Assistant
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Upload CV</label>
+
+                <input type="file" id="cv" accept=".pdf,.doc,.docx">
+
+                <p class="file-note">
+
+                    PDF, DOC or DOCX.
+
+                </p>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Upload Passport Copy</label>
+
+                <input type="file" id="passport" accept=".pdf,.jpg,.jpeg,.png">
+
+                <p class="file-note">
+
+                    PDF, JPG or PNG.
+
+                </p>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Work Experience / Additional Information</label>
+
+                <textarea id="experience" placeholder="Tell us about your qualifications and experience..."></textarea>
+
+            </div>
+
+
+            <button type="submit" class="btn">
+
+                SUBMIT APPLICATION
+
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- =========================
+     LOCATION
+========================= -->
+
+    <section class="location">
+
+        <h2>Our Location</h2>
+
+        <p>
+
+            <strong>
+                APCON Jobs Abroad
+            </strong>
+
+            <br><br>
+
+            Buloba – Mityana Road
+
+            <br>
+
+            Wakiso District, Uganda
+
+        </p>
+
+        <div class="map-link">
+
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Buloba+Mityana+Road+Wakiso+Uganda"
+                target="_blank">
+
+                VIEW LOCATION
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+     CONTACT
+========================= -->
+
+    <section class="contact" id="contact">
+
+        <div class="contact-box">
+
+            <div class="section-title">
+
+                <h2>Contact Us</h2>
+
+            </div>
+
+            <p>
+                📍 Buloba – Mityana Road,
+                Wakiso, Uganda
+            </p>
+
+            <p>
+                📞 +256 XXX XXX XXX
+            </p>
+
+            <p>
+                📧 info@apconjobs.com
+            </p>
+
+            <p>
+
+                Contact APCON Jobs Abroad
+                for information about available
+                job opportunities.
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+     FOOTER
+========================= -->
+
+    <footer>
+
+        <p>
+
+            © 2026 APCON Jobs Abroad.
+            All Rights Reserved.
+
+        </p>
+
+    </footer>
+
+
+    <!-- =========================
+     WHATSAPP
+========================= -->
+
+    <a href="https://wa.me/256747595014" class="whatsapp" target="_blank" title="Chat with us on WhatsApp">
+
+        ☎
+
+    </a>
+
+
+    <!-- =========================
+     ADMIN LOGIN MODAL
+========================= -->
+
+    <div class="modal" id="loginModal">
+
+        <div class="modal-content">
+
+            <span class="close" onclick="closeLogin()">
+
+                ×
+
+            </span>
+
+
+            <h2 class="login-title">
+
+                APCON Admin Login
+
+            </h2>
+
+
+            <form id="loginForm">
+
+                <div class="form-group">
+
+                    <label>Username</label>
+
+                    <input type="text" id="adminUsername" placeholder="Enter username" required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Password</label>
+
+                    <input type="password" id="adminPassword" placeholder="Enter password" required>
+
+                </div>
+
+
+                <button type="submit" class="btn">
+
+                    LOGIN
+
+                </button>
+
+
+                <p style="
+                    margin-top:20px;
+                    text-align:center;
+                    color:#777;
+                    font-size:13px;
+                ">
+
+                    Demo login:
+                    <strong>admin</strong>
+                    /
+                    <strong>apcon123</strong>
+
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+     ADMIN DASHBOARD
+========================= -->
+
+    <div id="adminDashboard">
+
+
+        <div class="dashboard-header">
+
+            <div>
+
+                <h1>
+                    APCON Admin Dashboard
+                </h1>
+
+                <p>
+                    Manage applicants and jobs.
+                </p>
+
+            </div>
+
+
+            <button class="btn btn-danger" onclick="logoutAdmin()">
+
+                LOGOUT
+
+            </button>
+
+        </div>
+
+
+        <!-- STATISTICS -->
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+
+                <h3>Total Applicants</h3>
+
+                <h2 id="totalApplicants">
+
+                    0
+
+                </h2>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>Pending</h3>
+
+                <h2 id="pendingApplicants">
+
+                    0
+
+                </h2>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>Approved</h3>
+
+                <h2 id="approvedApplicants">
+
+                    0
+
+                </h2>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3>Rejected</h3>
+
+                <h2 id="rejectedApplicants">
+
+                    0
+
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <!-- ADD JOB -->
+
+        <div class="dashboard-section">
+
+            <h2>Add New Job</h2>
+
+            <form id="addJobForm" style="
+                max-width:100%;
+                box-shadow:none;
+                padding:0;
+            ">
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label>Job Title</label>
+
+                        <input type="text" id="newJobTitle" placeholder="Example: Electrician" required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Country</label>
+
+                        <input type="text" id="newJobCountry" placeholder="Example: Qatar" required>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Job Description</label>
+
+                    <textarea id="newJobDescription" placeholder="Enter job description..." required></textarea>
+
+                </div>
+
+
+                <button type="submit" class="btn">
+
+                    ADD JOB
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- APPLICANTS -->
+
+        <div class="dashboard-section">
+
+            <h2>Job Applicants</h2>
+
+            <div class="search-box">
+
+                <input type="text" id="searchApplicant" placeholder="Search by name, phone, job or country..."
+                    onkeyup="searchApplicants()">
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Name</th>
+
+                            <th>Phone</th>
+
+                            <th>Email</th>
+
+                            <th>Age</th>
+
+                            <th>Country</th>
+
+                            <th>Job</th>
+
+                            <th>CV</th>
+
+                            <th>Passport</th>
+
+                            <th>Status</th>
+
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="applicantsTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- JOB MANAGEMENT -->
+
+        <div class="dashboard-section">
+
+            <h2>Manage Added Jobs</h2>
+
+            <div class="jobs-grid" id="adminJobsContainer">
+
+            </div>
+
+        </div>
+
+
+        <button class="btn" onclick="closeDashboard()">
+
+            ← BACK TO WEBSITE
+
+        </button>
+
+
+    </div>
+
+
+    <!-- =========================
+     JAVASCRIPT
+========================= -->
+
+    <script>
+
+        /* ========================================
+           SETTINGS
+        ======================================== */
+
+        const ADMIN_USERNAME = "admin";
+
+        const ADMIN_PASSWORD = "apcon123";
+
+
+        /* ========================================
+           SELECT JOB
+        ======================================== */
+
+        function selectJob(jobName) {
+
+            document
+                .getElementById("job")
+                .value = jobName;
+
+            document
+                .getElementById("apply")
+                .scrollIntoView({
+                    behavior: "smooth"
+                });
+
+        }
+
+
+        /* ========================================
+           APPLICATION FORM
+        ======================================== */
+
+        document
+            .getElementById("jobForm")
+            .addEventListener(
+                "submit",
+                function (event) {
+
+                    event.preventDefault();
+
+
+                    const fullName =
+                        document
+                            .getElementById("fullName")
+                            .value;
+
+
+                    const phone =
+                        document
+                            .getElementById("phone")
+                            .value;
+
+
+                    const email =
+                        document
+                            .getElementById("email")
+                            .value;
+
+
+                    const age =
+                        document
+                            .getElementById("age")
+                            .value;
+
+
+                    const country =
+                        document
+                            .getElementById("country")
+                            .value;
+
+
+                    const job =
+                        document
+                            .getElementById("job")
+                            .value;
+
+
+                    const experience =
+                        document
+                            .getElementById("experience")
+                            .value;
+
+
+                    const cvInput =
+                        document
+                            .getElementById("cv");
+
+
+                    const passportInput =
+                        document
+                            .getElementById("passport");
+
+
+                    const cvName =
+                        cvInput.files.length > 0
+                            ? cvInput.files[0].name
+                            : "Not Uploaded";
+
+
+                    const passportName =
+                        passportInput.files.length > 0
+                            ? passportInput.files[0].name
+                            : "Not Uploaded";
+
+
+                    const applicant = {
+
+                        id:
+                            Date.now(),
+
+                        fullName:
+                            fullName,
+
+                        phone:
+                            phone,
+
+                        email:
+                            email,
+
+                        age:
+                            age,
+
+                        country:
+                            country,
+
+                        job:
+                            job,
+
+                        experience:
+                            experience,
+
+                        cv:
+                            cvName,
+
+                        passport:
+                            passportName,
+
+                        status:
+                            "Pending",
+
+                        date:
+                            new Date()
+                                .toLocaleDateString()
+
+                    };
+
+
+                    let applicants =
+                        JSON.parse(
+                            localStorage
+                                .getItem("apconApplicants")
+                        )
+                        || [];
+
+
+                    applicants.push(
+                        applicant
+                    );
+
+
+                    localStorage
+                        .setItem(
+                            "apconApplicants",
+                            JSON.stringify(applicants)
+                        );
+
+
+                    alert(
+
+                        "Thank you " +
+                        fullName +
+                        "! Your application has been submitted successfully."
+
+                    );
+
+
+                    document
+                        .getElementById("jobForm")
+                        .reset();
+
+                }
+            );
+
+
+        /* ========================================
+           LOGIN MODAL
+        ======================================== */
+
+        function openLogin() {
+
+            document
+                .getElementById("loginModal")
+                .style
+                .display = "block";
+
+        }
+
+
+        function closeLogin() {
+
+            document
+                .getElementById("loginModal")
+                .style
+                .display = "none";
+
+        }
+
+
+        /* ========================================
+           ADMIN LOGIN
+        ======================================== */
+
+        document
+            .getElementById("loginForm")
+            .addEventListener(
+                "submit",
+                function (event) {
+
+                    event.preventDefault();
+
+
+                    const username =
+                        document
+                            .getElementById("adminUsername")
+                            .value;
+
+
+                    const password =
+                        document
+                            .getElementById("adminPassword")
+                            .value;
+
+
+                    if (
+
+                        username === ADMIN_USERNAME
+                        &&
+                        password === ADMIN_PASSWORD
+
+                    ) {
+
+                        localStorage
+                            .setItem(
+                                "apconAdminLoggedIn",
+                                "true"
+                            );
+
+
+                        closeLogin();
+
+
+                        openDashboard();
+
+                    }
+
+                    else {
+
+                        alert(
+                            "Incorrect username or password!"
+                        );
+
+                    }
+
+                }
+            );
+
+
+        /* ========================================
+           OPEN DASHBOARD
+        ======================================== */
+
+        function openDashboard() {
+
+            document
+                .getElementById("mainHeader")
+                .style
+                .display = "none";
+
+
+            document
+                .querySelectorAll("body > section")
+                .forEach(
+                    function (section) {
+
+                        section.style.display =
+                            "none";
+
+                    }
+                );
+
+
+            document
+                .querySelector("footer")
+                .style
+                .display = "none";
+
+
+            document
+                .querySelector(".whatsapp")
+                .style
+                .display = "none";
+
+
+            document
+                .getElementById("adminDashboard")
+                .style
+                .display = "block";
+
+
+            displayApplicants();
+
+
+            displayStatistics();
+
+
+            displayAdminJobs();
+
+
+            window.scrollTo(
+                0,
+                0
+            );
+
+        }
+
+
+        /* ========================================
+           CLOSE DASHBOARD
+        ======================================== */
+
+        function closeDashboard() {
+
+            document
+                .getElementById("adminDashboard")
+                .style
+                .display = "none";
+
+
+            document
+                .getElementById("mainHeader")
+                .style
+                .display = "flex";
+
+
+            document
+                .querySelectorAll("body > section")
+                .forEach(
+                    function (section) {
+
+                        section.style.display =
+                            "block";
+
+                    }
+                );
+
+
+            document
+                .querySelector("footer")
+                .style
+                .display = "block";
+
+
+            document
+                .querySelector(".whatsapp")
+                .style
+                .display = "flex";
+
+        }
+
+
+        /* ========================================
+           LOGOUT
+        ======================================== */
+
+        function logoutAdmin() {
+
+            localStorage
+                .removeItem(
+                    "apconAdminLoggedIn"
+                );
+
+
+            closeDashboard();
+
+
+            alert(
+                "You have logged out successfully."
+            );
+
+        }
+
+
+        /* ========================================
+           DISPLAY APPLICANTS
+        ======================================== */
+
+        function displayApplicants() {
+
+            const table =
+                document
+                    .getElementById(
+                        "applicantsTable"
+                    );
+
+
+            const applicants =
+                JSON.parse(
+                    localStorage
+                        .getItem("apconApplicants")
+                )
+                || [];
+
+
+            table.innerHTML = "";
+
+
+            applicants.forEach(
+                function (applicant) {
+
+                    const row =
+                        document
+                            .createElement("tr");
+
+
+                    row.innerHTML = `
+
+                <td>
+                    ${applicant.fullName}
+                </td>
+
+                <td>
+                    ${applicant.phone}
+                </td>
+
+                <td>
+                    ${applicant.email || "-"}
+                </td>
+
+                <td>
+                    ${applicant.age}
+                </td>
+
+                <td>
+                    ${applicant.country}
+                </td>
+
+                <td>
+                    ${applicant.job}
+                </td>
+
+                <td>
+                    ${applicant.cv}
+                </td>
+
+                <td>
+                    ${applicant.passport}
+                </td>
+
+                <td>
+
+                    <span
+                        class="
+                            status
+                            ${applicant.status.toLowerCase()}
+                        ">
+
+                        ${applicant.status}
+
+                    </span>
+
+                </td>
+
+                <td>
+
+                    <div
+                        class="action-buttons">
+
+                        <button
+                            class="
+                                small-btn
+                                btn-success
+                            "
+
+                            onclick="
+                                updateApplicantStatus(
+                                    ${applicant.id},
+                                    'Approved'
+                                )
+                            ">
+
+                            Approve
+
+                        </button>
+
+
+                        <button
+                            class="
+                                small-btn
+                                btn-warning
+                            "
+
+                            onclick="
+                                updateApplicantStatus(
+                                    ${applicant.id},
+                                    'Rejected'
+                                )
+                            ">
+
+                            Reject
+
+                        </button>
+
+
+                        <button
+                            class="
+                                small-btn
+                                btn-danger
+                            "
+
+                            onclick="
+                                deleteApplicant(
+                                    ${applicant.id}
+                                )
+                            ">
+
+                            Delete
+
+                        </button>
+
+                    </div>
+
+                </td>
+
+            `;
+
+
+                    table
+                        .appendChild(row);
+
+                }
+            );
+
+        }
+
+
+        /* ========================================
+           UPDATE APPLICANT STATUS
+        ======================================== */
+
+        function updateApplicantStatus(
+            id,
+            newStatus
+        ) {
+
+            let applicants =
+                JSON.parse(
+                    localStorage
+                        .getItem("apconApplicants")
+                )
+                || [];
+
+
+            applicants =
+                applicants.map(
+                    function (applicant) {
+
+                        if (
+                            applicant.id === id
+                        ) {
+
+                            applicant.status =
+                                newStatus;
+
+                        }
+
+
+                        return applicant;
+
+                    }
+                );
+
+
+            localStorage
+                .setItem(
+                    "apconApplicants",
+                    JSON.stringify(applicants)
+                );
+
+
+            displayApplicants();
+
+
+            displayStatistics();
+
+        }
+
+
+        /* ========================================
+           DELETE APPLICANT
+        ======================================== */
+
+        function deleteApplicant(id) {
+
+            const confirmDelete =
+                confirm(
+                    "Are you sure you want to delete this applicant?"
+                );
+
+
+            if (!confirmDelete) {
+
+                return;
+
+            }
+
+
+            let applicants =
+                JSON.parse(
+                    localStorage
+                        .getItem("apconApplicants")
+                )
+                || [];
+
+
+            applicants =
+                applicants.filter(
+                    function (applicant) {
+
+                        return applicant.id !== id;
+
+                    }
+                );
+
+
+            localStorage
+                .setItem(
+                    "apconApplicants",
+                    JSON.stringify(applicants)
+                );
+
+
+            displayApplicants();
+
+
+            displayStatistics();
+
+        }
+
+
+        /* ========================================
+           STATISTICS
+        ======================================== */
+
+        function displayStatistics() {
+
+            const applicants =
+                JSON.parse(
+                    localStorage
+                        .getItem("apconApplicants")
+                )
+                || [];
+
+
+            const total =
+                applicants.length;
+
+
+            const pending =
+                applicants.filter(
+                    applicant =>
+                        applicant.status === "Pending"
+                ).length;
+
+
+            const approved =
+                applicants.filter(
+                    applicant =>
+                        applicant.status === "Approved"
+                ).length;
+
+
+            const rejected =
+                applicants.filter(
+                    applicant =>
+                        applicant.status === "Rejected"
+                ).length;
+
+
+            document
+                .getElementById("totalApplicants")
+                .innerText = total;
+
+
+            document
+                .getElementById("pendingApplicants")
+                .innerText = pending;
+
+
+            document
+                .getElementById("approvedApplicants")
+                .innerText = approved;
+
+
+            document
+                .getElementById("rejectedApplicants")
+                .innerText = rejected;
+
+        }
+
+
+        /* ========================================
+           SEARCH APPLICANTS
+        ======================================== */
+
+        function searchApplicants() {
+
+            const searchText =
+                document
+                    .getElementById(
+                        "searchApplicant"
+                    )
+                    .value
+                    .toLowerCase();
+
+
+            const rows =
+                document
+                    .querySelectorAll(
+                        "#applicantsTable tr"
+                    );
+
+
+            rows.forEach(
+                function (row) {
+
+                    const text =
+                        row
+                            .innerText
+                            .toLowerCase();
+
+
+                    if (
+                        text.includes(searchText)
+                    ) {
+
+                        row.style.display = "";
+
+                    }
+
+                    else {
+
+                        row.style.display = "none";
+
+                    }
+
+                }
+            );
+
+        }
+
+
+        /* ========================================
+           ADD NEW JOB
+        ======================================== */
+
+        document
+            .getElementById("addJobForm")
+            .addEventListener(
+                "submit",
+                function (event) {
+
+                    event.preventDefault();
+
+
+                    const title =
+                        document
+                            .getElementById("newJobTitle")
+                            .value;
+
+
+                    const country =
+                        document
+                            .getElementById("newJobCountry")
+                            .value;
+
+
+                    const description =
+                        document
+                            .getElementById("newJobDescription")
+                            .value;
+
+
+                    const newJob = {
+
+                        id:
+                            Date.now(),
+
+                        title:
+                            title,
+
+                        country:
+                            country,
+
+                        description:
+                            description
+
+                    };
+
+
+                    let jobs =
+                        JSON.parse(
+                            localStorage
+                                .getItem("apconJobs")
+                        )
+                        || [];
+
+
+                    jobs.push(
+                        newJob
+                    );
+
+
+                    localStorage
+                        .setItem(
+                            "apconJobs",
+                            JSON.stringify(jobs)
+                        );
+
+
+                    alert(
+                        "New job added successfully!"
+                    );
+
+
+                    document
+                        .getElementById("addJobForm")
+                        .reset();
+
+
+                    displayAdminJobs();
+
+
+                    displayPublicJobs();
+
+                }
+            );
+
+
+        /* ========================================
+           DISPLAY ADMIN JOBS
+        ======================================== */
+
+        function displayAdminJobs() {
+
+            const container =
+                document
+                    .getElementById(
+                        "adminJobsContainer"
+                    );
+
+
+            const jobs =
+                JSON.parse(
+                    localStorage
+                        .getItem("apconJobs")
+                )
+                || [];
+
+
+            container.innerHTML = "";
+
+
+            jobs.forEach(
+                function (job) {
+
+                    const jobCard =
+                        document
+                            .createElement("div");
+
+
+                    jobCard.className =
+                        "job-card";
+
+
+                    jobCard.innerHTML = `
+
+                <h3>
+                    ${job.title}
+                </h3>
+
+                <p>
+
+                    <strong>
+                        Country:
+                    </strong>
+
+                    ${job.country}
+
+                </p>
+
+                <p>
+
+                    ${job.description}
+
+                </p>
+
+                <button
+                    class="
+                        small-btn
+                        btn-danger
+                    "
+
+                    onclick="
+                        deleteJob(
+                            ${job.id}
+                        )
+                    ">
+
+                    Delete Job
+
+                </button>
+
+            `;
+
+
+                    container
+                        .appendChild(jobCard);
+
+                }
+            );
+
+        }
+
+
+        /* ========================================
+           DISPLAY PUBLIC JOBS
+        ======================================== */
+
+        function displayPublicJobs() {
+
+            const container =
+                document
+                    .getElementById(
+                        "jobsContainer"
+                    );
+
+
+            const jobs =
+                JSON.parse(
+                    localStorage
+                        .getItem("apconJobs")
+                )
+                || [];
+
+
+            jobs.forEach(
+                function (job) {
+
+                    const jobCard =
+                        document
+                            .createElement("div");
+
+
+                    jobCard.className =
+                        "job-card";
+
+
+                    jobCard.innerHTML = `
+
+                <h3>
+                    ${job.title}
+                </h3>
+
+                <p>
+
+                    <strong>
+                        Country:
+                    </strong>
+
+                    ${job.country}
+
+                </p>
+
+                <p>
+
+                    ${job.description}
+
+                </p>
+
+                <button
+                    class="btn"
+                    onclick="
+                        selectJob(
+                            '${job.title}'
+                        )
+                    ">
+
+                    Apply Now
+
+                </button>
+
+            `;
+
+
+                    container
+                        .appendChild(jobCard);
+
+                }
+            );
+
+        }
+
+
+        /* ========================================
+           DELETE JOB
+        ======================================== */
+
+        function deleteJob(id) {
+
+            const confirmDelete =
+                confirm(
+                    "Delete this job?"
+                );
+
+
+            if (!confirmDelete) {
+
+                return;
+
+            }
+
+
+            let jobs =
+                JSON.parse(
+                    localStorage
+                        .getItem("apconJobs")
+                )
+                || [];
+
+
+            jobs =
+                jobs.filter(
+                    job =>
+                        job.id !== id
+                );
+
+
+            localStorage
+                .setItem(
+                    "apconJobs",
+                    JSON.stringify(jobs)
+                );
+
+
+            displayAdminJobs();
+
+        }
+
+
+        /* ========================================
+           LOAD SAVED JOBS
+        ======================================== */
+
+        displayPublicJobs();
+
+
+        /* ========================================
+           AUTO LOGIN CHECK
+        ======================================== */
+
+        window
+            .addEventListener(
+                "load",
+                function () {
+
+                    const loggedIn =
+                        localStorage
+                            .getItem(
+                                "apconAdminLoggedIn"
+                            );
+
+
+                    if (
+                        loggedIn === "true"
+                    ) {
+
+                        /*
+                        Admin dashboard remains closed
+                        until the Admin button is clicked.
+                        */
+
+                    }
+
+                }
+            );
+
+
+        /* ========================================
+           CLOSE MODAL WHEN CLICKING OUTSIDE
+        ======================================== */
+
+        window
+            .addEventListener(
+                "click",
+                function (event) {
+
+                    const modal =
+                        document
+                            .getElementById(
+                                "loginModal"
+                            );
+
+
+                    if (
+                        event.target === modal
+                    ) {
+
+                        closeLogin();
+
+                    }
+
+                }
+            );
+
+    </script>
+
+</body>
+
+</html>
